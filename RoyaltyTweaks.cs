@@ -26,7 +26,7 @@ namespace Mobius.RoyaltyTweaks
 		static RoyaltyTweaks()
 		{
 			cachedSettings = LoadedModManager.GetMod<RoyaltyTweaksMod>().GetSettings<RoyaltyTweaksSettings>();
-			new Harmony("com.mobius.royaltytweaks").PatchAll();
+			new Harmony("com.mobius.royaltytweaks").PatchAll(typeof(RoyaltyTweaks).Assembly);
 		}
 
 		// A "senior royal" for these tweaks: any title above the base rank.
@@ -238,7 +238,11 @@ namespace Mobius.RoyaltyTweaks
 			// Token: 0x06000009 RID: 9 RVA: 0x000024D4 File Offset: 0x000006D4
 			private static bool Prefix(Pawn __instance, ref WorkTags __result)
 			{
-				if (cachedSettings.willWorkPassionSkills)
+				// kindDef is still null while a pawn is being constructed (the game
+				// assigns it right after ThingMaker.MakeThing). Mods that query work
+				// tags that early (Fortified's humanlike mechs do, from PostMake) ship
+				// their own guard for it, so step aside and let that run.
+				if (cachedSettings.willWorkPassionSkills && __instance.kindDef != null)
 				{
                     WorkTags workTags = __instance.story?.DisabledWorkTagsBackstoryTraitsAndGenes ?? WorkTags.None;
                     workTags |= __instance.kindDef.disabledWorkTags;

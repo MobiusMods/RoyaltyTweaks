@@ -29,9 +29,9 @@
     <li>1.6</li>
     <li>1.7</li>
   </supportedVersions>
-  <description>-=[ Royalty Tweaks 1.38 ]=-
+  <description>-=[ Royalty Tweaks 1.39 ]=-
 
 * Bug fixes
-  - Bestowing ceremony quests now respect the throne room tweak: promoting a pawn who is NOT your highest-ranking royal no longer demands a throne room for them, for both accepting the quest and starting the ceremony. (Reported with Vanilla Factions Expanded - Empire, but the gap was in the vanilla quest path, so this fixes it everywhere.)
+  - Fixed an error that broke pawn generation for mods that set up pawns earlier than the game normally does, such as the humanlike mechs from Fortified Features Framework. (Reported with The Dead Man's Switch - AssemblyMaster, where the wandering mech event did nothing when accepted.)
   </description>
 </ModMetaData>
